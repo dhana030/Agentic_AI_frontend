@@ -1,24 +1,111 @@
-<div class="chat-container">
+<!-- ========================= -->
+<!-- Header -->
+<!-- ========================= -->
 
-  <div
-    *ngFor="let message of messages">
+<div class="header">
 
-    <strong>{{message.role}}</strong>
+    <h2>Agentic AI Assistant</h2>
 
-    <pre>{{message.content}}</pre>
+    <button
+        (click)="clearChat()"
+        [disabled]="isLoading">
 
-  </div>
+        Clear Chat
+
+    </button>
 
 </div>
 
-<input
-type="text"
-[(ngModel)]="input"
-placeholder="Ask anything..." />
 
-<button
-(click)="send()">
+<!-- ========================= -->
+<!-- Chat Messages -->
+<!-- ========================= -->
 
-Send
+<div
+class="chat-container"
+#chatContainer>
 
-</button>
+    <div
+    *ngFor="let message of messages; let i = index">
+
+        <!-- <p>{{i}}</p> -->
+
+
+        <strong>
+
+            {{ message.role }}
+
+        </strong>
+
+        <p>
+
+          {{ message.content }}
+
+        </p>
+
+    </div>
+
+
+    <!-- ========================= -->
+    <!-- Thinking Indicator -->
+    <!-- ========================= -->
+
+    <div *ngIf="isLoading">
+
+        🤖 Thinking...
+
+    </div>
+
+</div>
+
+
+<!-- ========================= -->
+<!-- Error Message -->
+<!-- ========================= -->
+
+<div
+*ngIf="errorMessage">
+
+    {{ errorMessage }}
+
+</div>
+
+
+<!-- ========================= -->
+<!-- Input Area -->
+<!-- ========================= -->
+
+<div>
+
+    <input
+
+        type="text"
+
+        placeholder="Ask anything..."
+
+        [(ngModel)]="input"
+
+        (keydown.enter)="send()"
+
+        [disabled]="isLoading"
+
+    />
+
+    <button
+
+        (click)="send()"
+
+        [disabled]="isLoading">
+
+        Send
+
+    </button>
+
+</div>
+
+
+<!-- <hr>
+
+<h3>Debug Messages</h3>
+
+<pre>{{ messages | json }}</pre> -->
